@@ -1,0 +1,142 @@
+6.8s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.8s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.8s 3 0.00s - to python to disable frozen modules.
+6.8s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.5s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 7 0.00s - to python to disable frozen modules.
+7.5s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.2s 9 Packages ready.
+13.2s 10 ====================================================================================================
+13.2s 11 NP3 ZETA CATBOOST MAXIMUM HONEST PERFORMANCE PIPELINE
+13.2s 12 ====================================================================================================
+13.2s 13 MODE: strong_max
+13.2s 14 Random trials: 100
+13.2s 15 Tuning folds: 7
+13.2s 16 OOF folds: 10
+13.2s 17 Ensemble top N: 10
+13.2s 18 Output: /kaggle/working/zeta_np3_catboost_max_outputs
+13.2s 19 
+13.2s 20 Excel file: /kaggle/input/datasets/yehiaattia/nnnano/NP3_mszeta_data.xlsx
+13.2s 21 Available sheets: ['default']
+13.2s 22 Selected sheet: default
+13.2s 23 Raw shape: (69, 22)
+13.2s 24 Target: Zeta (mV)
+13.2s 25 Rows used: 69
+13.2s 26 Features used: 45
+13.2s 27 Categorical features: ['metal core', 'Coating', 'Type of Coating (Anionic, Cationic, Neutral)', 'Ageing', 'Shape group']
+13.2s 28 Numeric features: 40
+13.2s 29 Group column: metal core
+18.5s 30 
+18.5s 31 ====================================================================================================
+18.5s 32 CATBOOST RANDOM SEARCH
+18.5s 33 ====================================================================================================
+25.2s 34 Trial 001: best RMSE=21.6143 | R2=0.4090 | MAE=14.9576
+129.9s 35 Trial 010: best RMSE=21.5883 | R2=0.4104 | MAE=14.8886
+273.8s 36 Trial 029: best RMSE=21.3507 | R2=0.4233 | MAE=14.9297
+524.9s 37 Trial 060: best RMSE=21.3317 | R2=0.4243 | MAE=14.9093
+712.5s 38 Trial 089: best RMSE=21.1082 | R2=0.4363 | MAE=14.6986
+801.1s 39 
+801.1s 40 ====================================================================================================
+801.1s 41 BUILDING TOP CATBOOST OOF ENSEMBLE
+801.1s 42 ====================================================================================================
+805.9s 43 Model 01: R2=0.3928 RMSE=21.908 MAE=15.341
+811.6s 44 Model 02: R2=0.3676 RMSE=22.358 MAE=15.411
+818.9s 45 Model 03: R2=0.3978 RMSE=21.818 MAE=15.322
+822.7s 46 Model 04: R2=0.3860 RMSE=22.030 MAE=15.189
+827.0s 47 Model 05: R2=0.3330 RMSE=22.962 MAE=16.288
+834.7s 48 Model 06: R2=0.3655 RMSE=22.395 MAE=15.489
+841.7s 49 Model 07: R2=0.3629 RMSE=22.441 MAE=15.717
+848.0s 50 Model 08: R2=0.3702 RMSE=22.311 MAE=16.035
+853.3s 51 Model 09: R2=0.3753 RMSE=22.220 MAE=15.136
+859.1s 52 Model 10: R2=0.3678 RMSE=22.353 MAE=15.696
+860.4s 53 
+860.4s 54 ====================================================================================================
+860.4s 55 REGRESSION RESULTS
+860.4s 56 ====================================================================================================
+860.4s 57 Model     Validation        R2  Adjusted_R2   RMSE_mV    MAE_mV  Median_AE_mV  Pearson_r  Spearman_r
+860.4s 58 Best_CatBoost      OOF_KFold  0.373985    -0.850826 22.244649 15.538249      9.409229   0.619123    0.615120
+860.4s 59 Top_CatBoost_Weighted_Ensemble      OOF_KFold  0.406578    -0.754465 21.657841 14.995421      8.850438   0.644556    0.635071
+860.4s 60 Best_CatBoost OOF_GroupKFold -0.004532    -1.969921 28.178329 21.158643     15.106443   0.113672    0.061117
+913.9s 61 
+913.9s 62 ====================================================================================================
+913.9s 63 CATBOOST CLASSIFIER SEARCH: binary
+913.9s 64 ====================================================================================================
+915.5s 65 Trial 001: best F1=0.7051 | Acc=0.7536
+918.9s 66 Trial 003: best F1=0.7223 | Acc=0.7391
+920.3s 67 Trial 004: best F1=0.7391 | Acc=0.7681
+930.5s 68 Trial 010: best F1=0.7536 | Acc=0.7971
+963.2s 69 Trial 027: best F1=0.7969 | Acc=0.8406
+1013.1s 70 
+1013.1s 71 Classifier binary {'Accuracy': 0.8405797101449275, 'Balanced_Accuracy': 0.7782738095238095, 'F1_Macro': 0.7968959058067969, 'F1_Weighted': 0.8337541157170947}
+1013.1s 72 precision    recall  f1-score   support
+1013.1s 73 
+1013.1s 74 risk_abs_zeta_lt_30       0.85      0.94      0.89        48
+1013.1s 75 stable_abs_zeta_ge_30       0.81      0.62      0.70        21
+1013.1s 76 
+1013.1s 77 accuracy                           0.84        69
+1013.1s 78 macro avg       0.83      0.78      0.80        69
+1013.1s 79 weighted avg       0.84      0.84      0.83        69
+1013.1s 80 
+1016.6s 81 
+1016.6s 82 ====================================================================================================
+1016.6s 83 CATBOOST CLASSIFIER SEARCH: multi
+1016.6s 84 ====================================================================================================
+1019.1s 85 Trial 001: best F1=0.5912 | Acc=0.6087
+1023.0s 86 Trial 002: best F1=0.5950 | Acc=0.6232
+1024.6s 87 Trial 003: best F1=0.6105 | Acc=0.6667
+1042.3s 88 Trial 009: best F1=0.6306 | Acc=0.6667
+1111.2s 89 Trial 030: best F1=0.6373 | Acc=0.6377
+1192.5s 90 
+1192.5s 91 Classifier multi {'Accuracy': 0.6086956521739131, 'Balanced_Accuracy': 0.6896464646464646, 'F1_Macro': 0.5842131724484666, 'F1_Weighted': 0.6300741032198833}
+1192.5s 92 precision    recall  f1-score   support
+1192.5s 93 
+1192.5s 94 strong_negative       0.33      0.80      0.47        10
+1192.5s 95 strong_positive       0.53      0.73      0.62        11
+1192.5s 96 weak_or_risky       0.87      0.54      0.67        48
+1192.5s 97 
+1192.5s 98 accuracy                           0.61        69
+1192.5s 99 macro avg       0.58      0.69      0.58        69
+1192.5s 100 weighted avg       0.74      0.61      0.63        69
+1192.5s 101 
+1203.6s 102 
+1203.6s 103 ====================================================================================================
+1203.6s 104 FINISHED SUCCESSFULLY
+1203.6s 105 ====================================================================================================
+1203.6s 106 Rows used: 69
+1203.6s 107 Features used: 45
+1203.6s 108 Target: Zeta (mV)
+1203.6s 109 
+1203.6s 110 Best Single CatBoost OOF KFold:
+1203.6s 111 R2   = 0.373985
+1203.6s 112 RMSE = 22.244649 mV
+1203.6s 113 MAE  = 15.538249 mV
+1203.6s 114 
+1203.6s 115 Top CatBoost Weighted Ensemble OOF KFold:
+1203.6s 116 R2   = 0.406578
+1203.6s 117 RMSE = 21.657841 mV
+1203.6s 118 MAE  = 14.995421 mV
+1203.6s 119 
+1203.6s 120 Best CatBoost GroupKFold:
+1203.6s 121 R2   = -0.004532
+1203.6s 122 RMSE = 28.178329 mV
+1203.6s 123 MAE  = 21.158643 mV
+1203.6s 124 
+1203.6s 125 Classifier binary:
+1203.6s 126 Accuracy = 0.840580
+1203.6s 127 F1_macro = 0.796896
+1203.6s 128 
+1203.6s 129 Classifier multi:
+1203.6s 130 Accuracy = 0.608696
+1203.6s 131 F1_macro = 0.584213
+1203.6s 132 
+1203.6s 133 ZIP file: /kaggle/working/Zeta_NP3_CatBoost_Max_69Rows_Results.zip
+1203.6s 134 ====================================================================================================
+1206.3s 135 /usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1206.3s 136 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1206.5s 137 /usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1206.5s 138 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1207.1s 139 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1207.4s 140 [NbConvertApp] Writing 70431 bytes to __notebook__.ipynb
+1209.7s 141 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1210.7s 142 [NbConvertApp] Writing 555122 bytes to __results__.html
